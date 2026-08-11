@@ -1,0 +1,479 @@
+/* ============================================================
+   Staffology Design System — Tokens
+   Version: 2.0.0 (patch — layout primitives + rem + dark preview)
+   ------------------------------------------------------------
+   Light mode is the implemented default. A dark mode PREVIEW
+   is included at the bottom of this file (not yet wired into
+   components — see DARK MODE PREVIEW section).
+
+   Unit policy:
+   - Font sizes and spacing: rem (respect browser font scaling
+     for WCAG 2.2 AA accessibility).
+   - Border widths, radius, shadow offsets, touch targets: px
+     (these should NOT scale with text size).
+
+   1rem = 16px (default html font-size).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+
+  /* =========================================================
+     BRAND
+     One color, one role. Cyan is the Staffology brand and is
+     used only for single-instance interactive moments per
+     viewport (primary CTA, active nav pill, focus ring, etc.).
+     ========================================================= */
+
+  /* Full cyan scale with two anchor ROLES (Patch 2 — WCAG 2.2 AA):
+       --brand-500 = IDENTITY: logo, banners, donut rings, dots,
+         decorative accents. NEVER text or fills carrying white text.
+       --brand-700 (= --brand-cta) = INTERACTION: CTA fill, links,
+         active tab, pagination, focus. White text passes 4.86:1.
+     Component code should use --brand-cta for interaction. */
+  --brand-50:       #F0FAFF;
+  --brand-100:      #E0F5FE;
+  --brand-200:      #BAE6FD;
+  --brand-300:      #7DD3FC;
+  --brand-400:      #38BCFD;
+  --brand-500:      #03A9FC;   /* ★ IDENTITY */
+  --brand-600:      #0490D9;
+  --brand-700:      #0277B6;   /* ★ INTERACTION — white text 4.86:1 ✓ */
+  --brand-800:      #01568A;   /* CTA hover — 6.74:1 ✓ */
+  --brand-900:      #013E66;   /* CTA active — 9.20:1 ✓ */
+
+  /* Role aliases */
+  --brand:           var(--brand-500);   /* identity reference */
+  --brand-cta:       var(--brand-700);   /* interaction reference */
+  --brand-cta-hover: var(--brand-800);
+  --brand-cta-active: var(--brand-900);
+  /* esign/PDF/signing use `var(--primary-main, var(--brand))` — it was never
+     defined (so it rendered the non-compliant brand-500). Point it at the
+     interaction cyan so those ~60 active/CTA/border usages pass AA. */
+  --primary-main:   var(--brand-cta);
+  /* Legacy aliases — kept so existing var(--brand-hover/active) refs
+     still resolve to the same hex values they used before. */
+  --brand-hover:    var(--brand-600);
+  --brand-active:   var(--brand-700);
+
+  /* =========================================================
+     PRIMARY (Navy)
+     Structure, hierarchy, mass-instance controls.
+     ========================================================= */
+
+  --primary-900:    #0A1533;
+  --primary-800:    #0C2647;
+  --primary-700:    #1E3655;
+  --primary-600:    #39495D;
+  --primary-500:    #445469;
+  --primary-200:    #C7CFD9;
+  --primary-100:    #E8ECF2;
+
+  /* =========================================================
+     NEUTRALS
+     ========================================================= */
+
+  --neutral-900:    #212529;
+  --neutral-800:    #343A40;
+  --neutral-700:    #495057;
+  --neutral-600:    #6C757D;
+  --neutral-500:    #ADB5BD;
+  --neutral-400:    #CED4DA;
+  --neutral-300:    #DEE2E6;
+  --neutral-200:    #E9ECEF;
+  --neutral-100:    #F8F9FA;
+  --neutral-50:     #FAFBFC;
+  --white:          #FFFFFF;
+  --black:          #000000;
+
+  /* =========================================================
+     BORDER ROLES (Patch 2 — WCAG 2.2 AA non-text contrast)
+     ---------------------------------------------------------
+     --border-default: the border IS the indicator (no shadow,
+       no bg shift) — inputs, controls. Must pass 3:1.
+     --border-subtle: component already indicated by shadow +
+       bg differential (cards, modals). Border is decorative;
+       3:1 met by the shadow, not the border.
+     --border-strong: emphasized / hover states.
+     ========================================================= */
+
+  --border-default: #8A929B;   /* 3.15:1 vs white ✓ */
+  --border-subtle:  #E9ECEF;   /* decorative, paired with shadow */
+  --border-strong:  #6C757D;   /* emphasized / hover */
+
+  /* =========================================================
+     SECONDARY BLUE
+     Reserved for data viz, illustrations.
+     ========================================================= */
+
+  --blue-500:       #4976F4;
+  --blue-100:       #EDF1FE;
+  --blue-800:       #1E336E;
+
+  /* =========================================================
+     STATUS SEMANTICS
+     ========================================================= */
+
+  --success-500:    #639922;   --success-100:   #EAF3DE;   --success-800:   #27500A;
+  --warning-500:    #BA7517;   --warning-100:   #FAEEDA;   --warning-800:   #633806;
+  --error-500:      #A32D2D;   --error-100:     #FCEBEB;   --error-800:     #791F1F;
+  --info-500:       #185FA5;   --info-100:      #E6F1FB;   --info-800:      #042C53;
+  --pending-500:    #4976F4;   --pending-100:   #EDF1FE;   --pending-800:   #1E336E;
+
+  /* =========================================================
+     BACKUP / FEATURE CARD (amber) — alias the legacy
+     feature-card + orange names onto the DS warning scale so
+     backup-order surfaces stay on-system instead of falling
+     back to hardcoded bright orange (#ff9500).
+     ========================================================= */
+  --feature-card-bg:      var(--warning-100);
+  --feature-card-border:  var(--warning-500);
+  --feature-card-accent:  var(--warning-500);
+  --orange-100:           var(--warning-100);
+  --orange-200:           var(--warning-100);
+  --orange-300:           var(--warning-500);
+  --orange-400:           var(--warning-500);
+  --orange-500:           var(--warning-500);
+  --orange-600:           var(--warning-800);
+  --orange-700:           var(--warning-800);
+
+  /* =========================================================
+     AVATAR FALLBACK PALETTE
+     ========================================================= */
+
+  --av-blue-bg:     #E6F1FB;   --av-blue-fg:    #185FA5;
+  --av-amber-bg:    #FAEEDA;   --av-amber-fg:   #854F0B;
+  --av-purple-bg:   #EEEDFE;   --av-purple-fg:  #3C3489;
+  --av-coral-bg:    #FAECE7;   --av-coral-fg:   #712B13;
+  --av-teal-bg:     #E1F5EE;   --av-teal-fg:    #085041;
+  --av-pink-bg:     #FBEAF0;   --av-pink-fg:    #72243E;
+
+  /* =========================================================
+     TYPOGRAPHY
+     Inter for UI. JetBrains Mono for IDs, SSN, EIN, money,
+     and code references. No other typefaces in product.
+     ========================================================= */
+
+  --font-sans:      'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', ui-monospace, 'SF Mono', Monaco, monospace;
+
+  /* Sizes (rem-based) */
+  --fs-h1:          1.75rem;     /* 28px */
+  --fs-h2:          1.375rem;    /* 22px */
+  --fs-h3:          1.125rem;    /* 18px */
+  --fs-subtitle:    1rem;        /* 16px */
+  --fs-body:        0.875rem;    /* 14px — minimum body */
+  --fs-caption:     0.75rem;     /* 12px — metadata, captions */
+  --fs-micro:       0.6875rem;   /* 11px — only for uppercase column headers */
+
+  /* Weights */
+  --fw-regular:     400;
+  --fw-medium:      500;
+  --fw-semibold:    600;
+  --fw-bold:        700;
+
+  /* Line heights */
+  --lh-tight:       1.2;
+  --lh-normal:      1.5;
+  --lh-loose:       1.7;
+
+  /* Letter spacing */
+  --ls-tight:       -0.05em;
+  --ls-normal:      -0.0125em;
+  --ls-wide:        0.05em;
+
+  /* =========================================================
+     TEXT COLOR ROLES (Patch 2)
+     ---------------------------------------------------------
+     Reference text by role so components don't reach for
+     --neutral-500 (2.07:1 fail) for body/placeholder text.
+     ========================================================= */
+
+  --text-primary:        var(--neutral-900);   /* 15.43:1 */
+  --text-secondary:      var(--neutral-600);   /* 4.69:1 */
+  --text-placeholder:    var(--neutral-600);   /* 4.69:1 — was -500 (2.07:1 fail) */
+  --text-disabled:       var(--neutral-500);   /* OK: disabled is exempt from WCAG */
+  --text-inverse:        var(--white);
+  --text-link:           var(--brand-700);     /* 4.86:1 */
+  --text-link-hover:     var(--brand-800);     /* 6.74:1 */
+
+  /* =========================================================
+     SPACING (rem-based)
+     4px base scale converted to rem so layouts scale with
+     the user's preferred font size.
+     ========================================================= */
+
+  --space-1:        0.25rem;     /* 4px  */
+  --space-2:        0.5rem;      /* 8px  */
+  --space-3:        0.75rem;     /* 12px */
+  --space-4:        1rem;        /* 16px */
+  --space-5:        1.25rem;     /* 20px */
+  --space-6:        1.5rem;      /* 24px */
+  --space-8:        2rem;        /* 32px */
+  --space-10:       2.5rem;      /* 40px */
+  --space-12:       3rem;        /* 48px */
+  --space-14:       3.5rem;      /* 56px */
+  --space-16:       4rem;        /* 64px */
+  --space-20:       5rem;        /* 80px */
+  --space-24:       6rem;        /* 96px */
+  --space-32:       8rem;        /* 128px */
+
+  /* Semantic spacing */
+  --space-card-padding:       var(--space-4);
+  --space-card-padding-lg:    var(--space-6);
+  --space-section:            var(--space-8);
+  --space-section-lg:         var(--space-12);
+  --space-form-gap:           var(--space-4);
+  --space-page-padding:       var(--space-6);
+
+  /* =========================================================
+     RADIUS (px — should NOT scale with text)
+     ========================================================= */
+
+  --radius-sm:      8px;
+  --radius-md:      12px;
+  --radius-lg:      16px;
+  --radius-pill:    999px;
+  --radius-full:    999px;
+
+  /* =========================================================
+     BORDERS (px — should NOT scale with text)
+     ========================================================= */
+
+  --border-thin:    1px;
+  --border-thick:   2px;
+
+  /* =========================================================
+     SHADOWS (px offsets — should NOT scale with text)
+     ========================================================= */
+
+  --shadow-strong:
+    0 0 1px rgba(33, 37, 41, 0.32),
+    0 4px 6px rgba(33, 37, 41, 0.20);
+
+  --shadow-mid-strong:
+    0 0 1px rgba(33, 37, 41, 0.08),
+    0 2px 2px rgba(33, 37, 41, 0.06);
+
+  --shadow-regular:
+    0 1px 8px rgba(0, 0, 0, 0.03);
+
+  --shadow-elevated:
+    0 4px 6px -2px rgba(10, 13, 18, 0.05),
+    0 12px 16px -4px rgba(10, 13, 18, 0.10);
+
+  --shadow-modal:
+    0 4px 24px rgba(0, 0, 0, 0.10);
+
+  /* =========================================================
+     DENSITY (rem so rows scale with text; min touch in px)
+     ========================================================= */
+
+  --row-data:                 2.5rem;          /* 40px — payroll, candidates */
+  --row-data-padding:         0.5rem 0.75rem;
+  --row-comfortable:          3.5rem;          /* 56px — listings, dashboards */
+  --row-comfortable-padding:  0.875rem 1.25rem;
+
+  /* =========================================================
+     MOTION (ms — not scalable)
+     ========================================================= */
+
+  --motion-fast:    150ms;
+  --motion-base:    250ms;
+  --motion-slow:    400ms;
+  --motion-ease:    cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* =========================================================
+     Z-INDEX
+     ========================================================= */
+
+  --z-base:         0;
+  --z-elevated:     10;
+  --z-sticky:       100;
+  --z-dropdown:     1000;
+  --z-modal:        2000;
+  --z-toast:        3000;
+  --z-tooltip:      4000;
+
+  /* =========================================================
+     DATA VISUALIZATION
+     Separate scale so chart / ring colors can diverge from
+     the interactive brand palette (useful when DS ships as
+     its own package and consumers override per-theme).
+     ========================================================= */
+
+  --viz-cyan:        var(--brand);
+  --viz-cyan-soft:   var(--brand-100);
+  --viz-blue:        var(--blue-500);
+  --viz-blue-soft:   var(--blue-100);
+  --viz-navy:        var(--primary-700);
+  --viz-navy-soft:   var(--primary-100);
+  --viz-track:       var(--neutral-200);
+
+  /* =========================================================
+     COMPONENT TOKENS
+     ========================================================= */
+
+  /* Focus ring — combo of white inner + brand-700 outer so the
+     indicator stays visible on any background and clears WCAG
+     2.4.7 + 1.4.11 (3:1 non-text). Replaces the old brand-100
+     ring (1.13:1 — effectively invisible). */
+  --focus-ring:
+    0 0 0 2px var(--white),
+    0 0 0 4px var(--brand-700);
+  --focus-border:   var(--brand-700);
+
+  /* Button (rem so heights scale with text) */
+  --btn-height-sm:  2rem;          /* 32px */
+  --btn-height-md:  2.5rem;        /* 40px */
+  --btn-height-lg:  3rem;          /* 48px */
+
+  /* Input (rem so heights scale with text) */
+  --input-height-sm: 2.375rem;     /* 38px */
+  --input-height-md: 2.75rem;      /* 44px */
+  --input-height-lg: 2.875rem;     /* 46px */
+
+  /* Touch target minimum (px — WCAG 2.2 AA absolute floor) */
+  --touch-min:      44px;
+
+  /* =========================================================
+     LAYOUT — Container max-widths (rem)
+     Used by the Container layout primitive.
+     ========================================================= */
+
+  --container-sm:   40rem;         /* 640px */
+  --container-md:   48rem;         /* 768px */
+  --container-lg:   64rem;         /* 1024px */
+  --container-xl:   80rem;         /* 1280px */
+}
+
+/* ============================================================
+   GLOBAL BASE
+   ============================================================ */
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--ls-normal);
+  color: var(--neutral-900);
+  background: var(--neutral-100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   DARK MODE PREVIEW (v2.1 draft)
+   ------------------------------------------------------------
+   STATUS: NOT WIRED INTO COMPONENTS. v2.0 components reference
+   raw tokens directly (e.g. var(--neutral-900)), so toggling
+   [data-theme="dark"] alone will NOT switch the UI yet.
+
+   To activate dark mode in v2.1, the following work is needed:
+     1. Introduce a semantic role-token layer
+        (e.g. --text-primary, --bg-page, --border-default).
+     2. Migrate component code to reference roles, not raw tokens.
+     3. Add a switching mechanism (data-theme attribute on <html>
+        or via styled-components ThemeProvider).
+     4. Run a full WCAG contrast audit on all pairs and adjust.
+
+   The values below are PRELIMINARY proposed mappings — designed
+   to demonstrate that the v2.0 palette extends coherently into
+   dark mode. They are NOT a complete dark theme.
+
+   Design rules applied:
+     - Backgrounds: tinted dark with navy undertone (not pure
+       black) to match the brand's structural color.
+     - Elevation: tonal (lighter shades for elevated surfaces),
+       not shadow-based (shadows don't read on dark).
+     - Brand cyan: brightened to maintain visual punch on dark.
+     - Navy primary: inverted to a light navy for mass-instance
+       controls.
+     - Status colors: shifted to lighter, less saturated tones
+       to reduce glare and maintain readability on dark.
+     - Text: off-white (not pure white) to reduce eye strain.
+   ============================================================ */
+
+[data-theme="dark"] {
+
+  /* Surfaces — tinted dark with navy undertone */
+  --bg-page:                  #0F1419;
+  --bg-card:                  #181E26;
+  --bg-elevated:              #1F262F;
+  --bg-subtle:                #141A21;
+
+  /* Text */
+  --text-primary:             #E8ECF2;
+  --text-secondary:           #9CA3AF;
+  --text-placeholder:         #6B7280;
+  --text-inverse:             #0F1419;
+
+  /* Borders */
+  --border-default:           #2E3640;
+  --border-strong:            #3D4651;
+  --divider:                  #252C36;
+
+  /* Brand cyan — brightened for dark backgrounds */
+  --brand:                    #38BCFD;
+  --brand-hover:              #5CC5FD;
+  --brand-active:             #75CFFE;
+  --brand-100:                #0A2A3D;
+
+  /* Primary navy — inverted for mass-instance controls on dark */
+  --primary-700:              #7B95B8;
+  --primary-900:              #E8ECF2;
+  --primary-100:              #2A3447;
+
+  /* Neutrals (selective overrides) */
+  --neutral-900:              #E8ECF2;
+  --neutral-700:              #C7CFD9;
+  --neutral-600:              #9CA3AF;
+  --neutral-500:              #6B7280;
+  --neutral-300:              #2E3640;
+  --neutral-200:              #252C36;
+  --neutral-100:              #0F1419;
+  --white:                    #181E26;
+
+  /* Status — lighter, less saturated for dark */
+  --success-500:  #87C44E;  --success-100:  #1D2D11;  --success-800:  #BBE186;
+  --warning-500:  #E0A86C;  --warning-100:  #2D200C;  --warning-800:  #F1C895;
+  --error-500:    #E27676;  --error-100:    #2D1414;  --error-800:    #F0A6A6;
+  --info-500:     #5CA0E0;  --info-100:     #0C1F33;  --info-800:     #94C0EA;
+  --pending-500:  #7B9CFB;  --pending-100:  #131C36;  --pending-800:  #ADC2FC;
+
+  /* Shadows — barely visible on dark; tonal elevation does the work */
+  --shadow-strong:
+    0 0 1px rgba(0, 0, 0, 0.5),
+    0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-regular:
+    0 1px 8px rgba(0, 0, 0, 0.3);
+  --shadow-elevated:
+    0 4px 6px -2px rgba(0, 0, 0, 0.3),
+    0 12px 16px -4px rgba(0, 0, 0, 0.5);
+  --shadow-modal:
+    0 4px 24px rgba(0, 0, 0, 0.5);
+
+  /* Focus ring — adjusted for dark */
+  --focus-ring:     0 0 0 3px rgba(56, 188, 253, 0.25);
+}
+
+/* ============================================================
+   END OF v2.0 TOKENS
+   ============================================================ */
